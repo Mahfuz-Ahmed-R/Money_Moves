@@ -55,7 +55,7 @@
       .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
       /* ---------- header ---------- */
       header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-      .header-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+      .header-in{display:flex;align-items:center;gap:18px;padding:12px 20px}
       .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
       .brand-mark{width:42px;height:42px;border-radius:50%;background:var(--green-deep);display:grid;place-items:center;flex:none}
       .brand-name{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.28rem;letter-spacing:-.01em;line-height:1}
@@ -100,7 +100,7 @@
       .chip:hover{border-color:var(--green)}
       .chip.on{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
       /* ---------- cards ---------- */
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:20px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr));gap:20px}
       .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);animation:cardIn .75s ease backwards;transition:transform .25s ease, box-shadow .25s ease}
       @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
       .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
@@ -125,13 +125,13 @@
       .adslot{margin:26px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:10px;text-align:center;overflow:hidden}
       .adslot .ad-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
       /* ---------- tools ---------- */
-      .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+      .tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
       .tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
       .tool h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
       .tool p.sub{color:var(--ink-soft);font-size:.92rem;margin:0 0 16px}
       .tool label{font-size:.83rem;font-weight:600;display:block;margin:12px 0 5px}
-      .tool input[type=number],.tool input[type=text],.tool select{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;padding:9px 11px}
-      .tool input[type=range]{width:100%;accent-color:var(--green);min-height:32px}
+      .tool input[type=number],.tool input[type=text],.tool select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;padding:9px 11px}
+      .tool input[type=range]{width:100%;box-sizing:border-box;accent-color:var(--green);min-height:32px}
       .splitbar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:16px 0 10px;border:1px solid var(--line)}
       .splitbar div{transition:width .4s ease}
       .split-legend{display:grid;gap:7px;font-size:.92rem}
@@ -153,7 +153,7 @@
       .debt-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
       .tool .note{font-size:.82rem;color:var(--ink-soft);margin-top:12px}
       /* ---------- pins ---------- */
-      .pins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+      .pins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px}
       .pin-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
       .pin-visual{aspect-ratio:2/3;display:flex;flex-direction:column;background:var(--green-deep)}
       .pin-visual .pimg{flex:1;overflow:hidden;min-height:0}
@@ -180,7 +180,7 @@
       .rules ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink-soft);font-size:.93rem}
       .rules b{color:var(--ink)}
       /* ---------- about / stats ---------- */
-      .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0}
+      .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin:22px 0}
       .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
       .stat .num{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600;color:var(--green)}
       .stat p{margin:6px 0 0;font-size:.9rem;color:var(--ink-soft)}
@@ -212,7 +212,7 @@
       .art-nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
       /* ---------- footer ---------- */
       footer.site{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 44px;color:var(--ink-soft);font-size:.88rem}
-      footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+      footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:22px}
       footer.site h4{font-family:"Archivo",sans-serif;color:var(--ink);font-size:.92rem;margin:0 0 9px}
       footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       footer.site a{color:var(--ink-soft)}
@@ -224,7 +224,7 @@
       .overlay{position:fixed;inset:0;background:rgba(8,20,13,.55);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
       .overlay.open{display:flex}
       .overlay .box{background:var(--surface);border-radius:16px;max-width:620px;width:100%;padding:20px;border:1px solid var(--line)}
-      .overlay input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.05rem;padding:12px 14px}
+      .overlay input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.05rem;padding:12px 14px}
       .overlay .results{margin-top:14px;display:grid;gap:6px;max-height:50vh;overflow:auto}
       .overlay .results a{display:block;padding:11px 13px;border-radius:9px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:40px}
       .overlay .results a:hover{border-color:var(--green)}
@@ -267,7 +267,25 @@
         .hero-grid{grid-template-columns:1fr}
         .about-cols{grid-template-columns:1fr}
         .debt-cols{grid-template-columns:1fr}
-        nav.main{display:none}
+        /* nav becomes a full-width second header row instead of disappearing,
+           so Guides / Tools / Pins / About stay reachable on phones & tablets;
+           it wraps so every link is visible without swiping */
+        .header-in{flex-wrap:wrap;gap:10px 14px}
+        .kbd-btn{margin-left:auto}
+        nav.main{display:flex;order:3;flex:1 1 100%;margin-left:0;flex-wrap:wrap;gap:4px}
+        nav.main a{flex:none;min-height:44px;box-sizing:border-box}
+      }
+      @media (max-width:480px){
+        /* header: hide the tagline so brand + Quick find fit on one row */
+        .brand-sub{display:none}
+        .brand-name{font-size:1.15rem}
+        .brand-mark{width:44px;height:44px}
+        .kbd-btn{padding:8px 10px;font-size:.8rem}
+        /* debt comparison stacks instead of two cramped columns */
+        .vs-grid{grid-template-columns:1fr}
+        /* 44px tap targets on phones (border-box so 44px is the total height) */
+        .chip,.pager button,.mini-btn,.kbd-btn,nav.main a,.backlink,
+        button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:44px;box-sizing:border-box}
       }
       @media (prefers-reduced-motion: reduce){
         .card{animation:none;transition:none}
@@ -1114,7 +1132,7 @@
     /* ==================== ARTICLE VIEW / ROUTING ==================== */
     function showView(name){
       $("homeView").style.display = name === "home" ? "" : "none";
-      $("articleView").style.display = name === "article" ? "" : "none";
+      $("articleView").style.display = name === "article" ? "block" : "none";
       $("notFound").hidden = name !== "404";
     }
     function openArticle(slug){
