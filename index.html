@@ -12,6 +12,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <!-- Tailwind (Play CDN, classic build). Preflight is OFF so it never resets
+         Money Moves' own design system — Tailwind is used for utility spacing,
+         colour and its sm/md/lg/xl responsive breakpoints on the lively bits
+         (scroll progress bar, back-to-top button), while the hand-tuned CSS below stays in charge. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      if (window.tailwind) tailwind.config = {
+        corePlugins: { preflight: false },
+        theme: { extend: {
+          colors: { cream:"#F6F3EA", ink:"#16241B", leaf:"#1E7A46", deep:"#0E3B24", navy:"#1E3A5F", gold:"#DFA32A", red:"#B3402E" },
+          fontFamily: { display:["Archivo","sans-serif"], sans:['"Public Sans"',"system-ui","sans-serif"], mono:['"IBM Plex Mono"',"monospace"] }
+        } }
+      };
+    </script>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       :root{
@@ -87,9 +101,12 @@
       .chip.on{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
       /* ---------- cards ---------- */
       .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:20px}
-      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .25s ease, box-shadow .25s ease;opacity:0;transform:translateY(14px)}
-      .card.in{opacity:1;transform:none;transition:opacity .75s ease, transform .75s ease, box-shadow .25s ease}
-      .card:hover{box-shadow:var(--shadow)}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);animation:cardIn .75s ease backwards;transition:transform .25s ease, box-shadow .25s ease}
+      @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+      .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+      .card.skel{animation:none}
+      .card .ph img{transition:transform .55s ease}
+      .card:hover .ph img{transform:scale(1.06)}
       .card .ph{aspect-ratio:16/10;overflow:hidden;background:var(--surface2)}
       .card .ph img{width:100%;height:100%;object-fit:cover}
       .card .bd{padding:16px 17px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -213,6 +230,39 @@
       .overlay .results a:hover{border-color:var(--green)}
       .overlay .results small{display:block;color:var(--ink-soft)}
       .notfound{text-align:center;padding:70px 20px}
+      /* ---------- skeleton loaders ---------- */
+      .skel{pointer-events:none}
+      .skel-ph{aspect-ratio:16/10;background:var(--surface2);animation:skpulse 1.3s ease-in-out infinite}
+      .skel-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:10px}
+      .skel-line{height:14px;border-radius:6px;background:var(--surface2);animation:skpulse 1.3s ease-in-out infinite}
+      .skel-line.title{height:22px;width:70%}
+      .skel-line.w85{width:85%}
+      .skel-line.w55{width:55%}
+      .skel-line.w40{width:40%}
+      @keyframes skpulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+      /* ---------- alive: motion ---------- */
+      /* scroll progress bar (positioning here so the layout holds even if the Tailwind CDN is unreachable) */
+      #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--green);z-index:75}
+      /* hero photo: gentle zoom */
+      .hero-img img{animation:kenburns 16s ease-in-out infinite alternate}
+      @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+      /* scroll reveal (JS adds .rv, then .in when seen) */
+      .rv{opacity:0;transform:translateY(18px);transition:opacity .95s ease,transform .95s ease}
+      .rv.in{opacity:1;transform:none}
+      /* dialogs arrive instead of just appearing */
+      .overlay.open{animation:fadeIn .4s ease}
+      @keyframes fadeIn{from{opacity:0}}
+      /* article detail: the boxes (worked example, checklist, headings) fade in
+         one by one — the ones on screen first, the rest as you scroll */
+      .art-body .rvx{opacity:0;transform:translateY(14px);transition:opacity .85s ease,transform .85s ease}
+      .art-body .rvx.in{opacity:1;transform:none}
+      @media (prefers-reduced-motion: reduce){ .art-body .rvx{opacity:1;transform:none} }
+      @media print{ .art-body .rvx{opacity:1;transform:none} }
+      /* back-to-top (positioning here so the layout holds even if the Tailwind CDN is unreachable) */
+      #toTop{position:fixed;right:16px;bottom:16px;z-index:65;width:48px;height:48px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:1.2rem;font-weight:700;box-shadow:var(--shadow);display:grid;place-items:center;transition:filter .2s ease,transform .2s ease,opacity .25s ease;opacity:0;pointer-events:none}
+      #toTop.show{opacity:1;pointer-events:auto}
+      #toTop:hover{filter:brightness(1.08);transform:translateY(-2px)}
       @media (max-width:860px){
         .hero-grid{grid-template-columns:1fr}
         .about-cols{grid-template-columns:1fr}
@@ -220,12 +270,16 @@
         nav.main{display:none}
       }
       @media (prefers-reduced-motion: reduce){
-        .card{transition:none;opacity:1;transform:none}
+        .card{animation:none;transition:none}
+        .rv{opacity:1;transform:none;transition:none}
+        .hero-img img{animation:none}
+        .skel-ph,.skel-line{animation:none}
         html{scroll-behavior:auto}
       }
     </style>
   </head>
   <body>
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] z-[75]"></div>
     <header class="site">
       <div class="wrap header-in">
         <a class="brand" href="#top" aria-label="Money Moves home">
@@ -554,6 +608,7 @@
       </div>
     </div>
     <div class="toast" id="toast" role="status"></div>
+    <button type="button" id="toTop" class="fixed right-4 bottom-4 z-[65] w-12 h-12 rounded-full grid place-items-center text-xl font-bold" aria-label="Back to top">↑</button>
 
     <script>
     /* ==================== DATA ==================== */
@@ -995,7 +1050,7 @@
       }).join("");
       var cards = $("cardGrid").querySelectorAll(".card");
       for (var i=0;i<cards.length;i++){
-        (function(el, idx){ setTimeout(function(){ el.classList.add("in"); }, 60 * idx); })(cards[i], i);
+        cards[i].style.animationDelay = (60 * i) + "ms";
       }
       var p = "";
       p += '<button type="button" id="pgPrev" ' + (state.page<=1 ? "disabled" : "") + '>← Previous</button>';
@@ -1015,12 +1070,46 @@
     function scrollToGuides(){
       var el = $("guides"); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
     }
-    var searchTimer = null;
+    function debounce(fn, wait){
+      var t = null;
+      return function(){
+        var ctx = this, args = arguments;
+        clearTimeout(t);
+        t = setTimeout(function(){ fn.apply(ctx, args); }, wait);
+      };
+    }
+    /* search waits until typing pauses (200 ms debounce) */
+    var applySearch = debounce(function(v){
+      state.q = v; state.page = 1; renderGrid();
+    }, 200);
     $("searchInput").addEventListener("input", function(){
-      clearTimeout(searchTimer);
-      var v = this.value;
-      searchTimer = setTimeout(function(){ state.q = v; state.page = 1; renderGrid(); }, 160);
+      applySearch(this.value);
     });
+
+    /* ---------- article boxes fade in one by one (.85s), on screen first, rest on scroll ---------- */
+    var articleIO = null;
+    function reducedMotion(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    function staggerArticleBoxes(){
+      if (articleIO){ articleIO.disconnect(); articleIO = null; }
+      if (reducedMotion() || !("IntersectionObserver" in window)) return;
+      var boxes = $("artBody").querySelectorAll(".example, .checklist, h3");
+      articleIO = new IntersectionObserver(function(entries){
+        var i = 0;
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          en.target.style.transitionDelay = (i * 130) + "ms";
+          i++;
+          en.target.classList.add("in");
+          articleIO.unobserve(en.target);
+        });
+      }, { threshold: 0.12 });
+      boxes.forEach(function(el){
+        el.classList.remove("in");
+        el.style.transitionDelay = "0ms";
+        el.classList.add("rvx");
+        articleIO.observe(el);
+      });
+    }
 
     /* ==================== ARTICLE VIEW / ROUTING ==================== */
     function showView(name){
@@ -1038,6 +1127,7 @@
       var img = $("artImg"); img.src = a.img; img.alt = a.alt;
       if (a.pos) img.style.objectPosition = a.pos; else img.style.objectPosition = "";
       $("artBody").innerHTML = a.body;
+      staggerArticleBoxes();
       var prev = ARTICLES[(idx - 1 + ARTICLES.length) % ARTICLES.length];
       var next = ARTICLES[(idx + 1) % ARTICLES.length];
       var pa = $("prevArt"), na = $("nextArt");
@@ -1194,6 +1284,7 @@
           '</div></div></div>';
       }).join("");
       var btns = $("pinsGrid").querySelectorAll("[data-copy]");
+      observeReveals($("pinsGrid").querySelectorAll(".pin-card"));
       for (var i=0;i<btns.length;i++){
         btns[i].addEventListener("click", function(){
           var p = PINS[parseInt(this.getAttribute("data-i"), 10)];
@@ -1232,16 +1323,69 @@
       if (e.key === "Escape") closeOverlay();
     });
 
+    /* ==================== ALIVE: scroll reveal, progress bar, back-to-top ==================== */
+    var revealIO = null;
+    function observeReveals(nodes){
+      if (reducedMotion() || !("IntersectionObserver" in window)) return;
+      if (!revealIO){
+        revealIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (en.isIntersecting){ en.target.classList.add("in"); revealIO.unobserve(en.target); }
+          });
+        }, { threshold: 0.12 });
+      }
+      nodes.forEach(function(el){ el.classList.add("rv"); revealIO.observe(el); });
+    }
+    function initAlive(){
+      /* the search + filter area (.toolbar, .chips) is never put in the reveal set:
+         its controls must stay visible and usable at all times, on every screen */
+      var targets = document.querySelectorAll(".hero-grid > div, .adslot, .tool, .stat, .rules, footer .cols");
+      observeReveals(targets);
+      /* safety net: nothing stays hidden if the observer never fires */
+      setTimeout(function(){
+        targets.forEach(function(el){ el.classList.add("in"); });
+      }, 1800);
+      var progress = $("scroll-progress");
+      var toTop = $("toTop");
+      var ticking = false;
+      function onScroll(){
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function(){
+          ticking = false;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var y = window.scrollY || 0;
+          if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+          if (toTop) toTop.classList.toggle("show", y > 600);
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      if (toTop) toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
+
+    /* ---------- first load: skeleton cards, then the real grid ---------- */
+    function renderSkeletons(){
+      var html = "";
+      for (var i=0;i<PER_PAGE;i++){
+        html += '<div class="card skel" aria-hidden="true"><div class="skel-ph"></div><div class="skel-body"><div class="skel-line title"></div><div class="skel-line w85"></div><div class="skel-line w55"></div><div class="skel-line w40"></div></div></div>';
+      }
+      $("cardGrid").innerHTML = html;
+      $("emptyState").hidden = true;
+    }
+
     /* ==================== ADS + INIT ==================== */
     try {
       var ads = document.querySelectorAll(".adsbygoogle");
       for (var i=0;i<ads.length;i++){ (window.adsbygoogle = window.adsbygoogle || []).push({}); }
     } catch(e){}
-    renderGrid();
+    renderSkeletons();
+    setTimeout(renderGrid, 350);
     updBudget(true);
     updWeeks();
     updDebt();
     renderPins();
+    initAlive();
     route();
     </script>
   </body>
