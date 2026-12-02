@@ -265,6 +265,10 @@
       #toTop:hover{filter:brightness(1.08);transform:translateY(-2px)}
       @media (max-width:860px){
         .hero-grid{grid-template-columns:1fr}
+        .hero{padding:36px 0 24px}
+        /* anchor jumps (Guides / Tools / Pins / About) land below the sticky
+           header instead of hiding under it */
+        section.block{scroll-margin-top:140px}
         .about-cols{grid-template-columns:1fr}
         .debt-cols{grid-template-columns:1fr}
         /* nav becomes a full-width second header row instead of disappearing,
@@ -280,7 +284,26 @@
         .brand-sub{display:none}
         .brand-name{font-size:1.15rem}
         .brand-mark{width:44px;height:44px}
+        .header-in{padding:10px 20px;gap:8px 10px}
         .kbd-btn{padding:8px 10px;font-size:.8rem}
+        /* nav fits on ONE row at 360px (was two rows with "About" alone on
+           row 2, so the sticky header ate ~170px of the screen) */
+        nav.main{flex-wrap:nowrap;gap:2px}
+        nav.main a{padding:8px 9px;font-size:.88rem;white-space:nowrap}
+        /* hero is shorter on phones (was ~1,265px tall at 360px) */
+        .hero{padding:28px 0 22px}
+        .hero h1{font-size:1.9rem}
+        .hero p.lede{font-size:1.02rem;margin:12px 0 18px}
+        .hero-points{margin-bottom:20px}
+        section.block{scroll-margin-top:130px}
+        /* the 44px rule above is beaten by the more specific base rule
+           .tool input[type=range]{min-height:32px} — restate it here so the
+           budget slider is a full one-thumb target on phones */
+        .tool input[type=range]{min-height:44px}
+        /* tool selects: slightly smaller text so the step labels fit */
+        .tool select{font-size:.92rem}
+        /* footer links were ~19px tall tap targets — full 44px rows */
+        footer.site a{display:inline-block;min-height:44px;padding:10px 0;box-sizing:border-box}
         /* debt comparison stacks instead of two cramped columns */
         .vs-grid{grid-template-columns:1fr}
         /* 44px tap targets on phones (border-box so 44px is the total height) */
@@ -406,14 +429,14 @@
                 <p class="sub">Save a little more each week for a year. Pick your step — the classic $1 step ends at $1,378.</p>
                 <label for="stepSel">Weekly step</label>
                 <select id="stepSel">
-                  <option value="1">$1 steps — gentle (total $1,378)</option>
-                  <option value="2">$2 steps (total $2,756)</option>
-                  <option value="5">$5 steps — serious (total $6,890)</option>
+                  <option value="1">$1 steps — gentle · $1,378</option>
+                  <option value="2">$2 steps · $2,756</option>
+                  <option value="5">$5 steps — serious · $6,890</option>
                 </select>
                 <label for="dirSel">Direction</label>
                 <select id="dirSel">
                   <option value="fwd">Forward — start small, end big</option>
-                  <option value="rev">Reverse — start big, end small (easier December)</option>
+                  <option value="rev">Reverse — start big, end small</option>
                 </select>
                 <div class="big-total" id="wkTotal">$1,378</div>
                 <div style="font-size:.88rem;color:var(--ink-soft)">saved after 52 weeks</div>
