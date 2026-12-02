@@ -8,7 +8,7 @@ Simple budgeting, saving challenges and debt payoff guides for under-30s. Real n
 
 ## What's inside
 
-- 10 launch guides — save $1,000 fast, the 50/30/20 budget, the 52-week challenge, debt snowball vs avalanche, no-spend month, biweekly budgets, sinking funds, first apartment budgets, side hustles, save $10,000 in a year
+- 11 guides — save $1,000 fast, the 50/30/20 budget, the 52-week challenge, debt snowball vs avalanche, no-spend month, biweekly budgets, sinking funds, first apartment budgets, side hustles, save $10,000 in a year, loud budgeting
 - 3 free tools — 50/30/20 calculator, 52-week challenge builder, snowball vs avalanche comparator
 - Search, filters and deep links to every guide
 - Fully responsive — made for phones first
