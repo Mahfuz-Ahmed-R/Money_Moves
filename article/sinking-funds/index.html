@@ -11,6 +11,9 @@
 <meta property="og:description" content="Car repairs and Christmas aren’t emergencies — they’re just bills you forgot to spread out. The 12 sinking funds that end surprise spending.">
 <meta property="og:url" content="https://moneymoves-five.vercel.app/article/sinking-funds/">
 <meta property="og:image" content="https://uienjtdtsyeppurzwqwt.supabase.co/storage/v1/object/public/money-moves-images/budget-binder.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3076310103347341" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -35,33 +38,82 @@
 }
 </script>
 <style>
-  body { margin: 0; background: #F7F8F5; color: #18241E;
-         font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; }
-  header { background: #1E6B52; color: #fff; padding: 14px 20px; }
-  header a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.2rem; font-family: system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 26px 20px 52px; }
-  h1 { font-size: 2rem; line-height: 1.25; margin: 0.4em 0 0.3em; }
-  h2, h3 { color: #1E6B52; margin-top: 1.5em; font-family: system-ui, sans-serif; }
-  .meta { color: #5c635e; font-family: system-ui, sans-serif; font-size: 0.92rem; margin-bottom: 1.2em; }
-  img.hero { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 1.4em; }
-  ul, ol { padding-left: 1.4em; }
-  li { margin-bottom: 0.45em; }
-  table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; }
-  a.back { color: #1E6B52; font-family: system-ui, sans-serif; font-weight: 600; text-decoration: none; }
-  footer { text-align: center; color: #5c635e; padding: 24px; border-top: 1px solid #e2ddd5; font-family: system-ui, sans-serif; font-size: 0.9rem; }
-  footer a { color: #1E6B52; }
+
+  :root{
+    --bg:#F6F3EA; --surface:#FFFDF6; --surface2:#EFEAD9;
+    --ink:#16241B; --muted:#43534A; --line:#DDD6C2;
+    --accent:#1E7A46; --accent-ink:#FFFFFF; --accent-soft:#E4F1EA;
+    --shadow:0 10px 30px rgba(14,59,36,.10); --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1712; --surface:#152219; --surface2:#1B2C20;
+      --ink:#EAF2EA; --muted:#A9BCAE; --line:#2A4032;
+      --accent:#3FBF74; --accent-ink:#0A2E1B; --accent-soft:#1B2C20;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.68; -webkit-font-smoothing:antialiased; }
+  header.site{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 90%, transparent);
+               backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .head-in{ max-width:1180px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); }
+  .brand-mark{ width:38px; height:38px; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+                display:grid; place-items:center; font-weight:800; font-size:1rem; flex:none; }
+  .brand-name{ font-family:"Archivo",sans-serif; font-weight:700; font-size:1.25rem; display:block; line-height:1.1; }
+  .brand-tag{ font-size:.78rem; color:var(--muted); display:block; }
+  nav.top{ margin-left:auto; display:flex; gap:4px; flex-wrap:wrap; }
+  nav.top a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:.92rem; padding:8px 12px; border-radius:9px; }
+  nav.top a:hover{ background:var(--surface2); }
+  main{ max-width:800px; margin:0 auto; padding:28px 20px 56px; }
+  .back{ display:inline-block; color:var(--accent); text-decoration:none; font-weight:700; margin-bottom:14px; }
+  .pill{ display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:700;
+          font-size:.82rem; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+  h1{ font-family:"Archivo",sans-serif; font-size:clamp(1.85rem,4vw,2.5rem); line-height:1.18; margin:0 0 10px; }
+  .meta{ color:var(--muted); font-size:.92rem; margin:0 0 18px; }
+  img.hero{ width:100%; max-height:440px; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow); display:block; margin-bottom:22px; }
+  article.card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+                 padding:26px 28px; box-shadow:var(--shadow); }
+  article.card h2, article.card h3{ font-family:"Archivo",sans-serif; color:var(--accent); margin:1.45em 0 0.45em; line-height:1.25; }
+  article.card h2:first-child{ margin-top:0; }
+  article.card p.lede{ font-size:1.08rem; color:var(--muted); margin-top:0; }
+  ul, ol{ padding-left:1.35em; }
+  li{ margin-bottom:0.5em; }
+  ul.checklist{ list-style:none; padding-left:0; }
+  ul.checklist li::before{ content:"✓ "; color:var(--accent); font-weight:800; }
+  .callout{ background:var(--surface2); border-left:4px solid var(--accent); padding:14px 16px; border-radius:8px; margin-top:1.4em; }
+  table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:.95rem; }
+  th, td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th{ background:var(--surface2); font-weight:700; }
+  .swatches{ display:flex; flex-wrap:wrap; gap:10px; margin:1em 0; }
+  .swatch{ display:inline-flex; align-items:center; gap:7px; background:var(--surface2); padding:5px 11px; border-radius:999px; font-size:.88rem; }
+  .swatch i{ width:14px; height:14px; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.15); }
+  footer.site{ text-align:center; color:var(--muted); padding:28px 20px; border-top:1px solid var(--line); font-size:.9rem; }
+  footer.site a{ color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:640px){ article.card{ padding:20px 18px; } }
 </style>
 </head>
 <body>
-<header><a href="/">Money Moves</a></header>
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><span class="brand-name">Money Moves</span><span class="brand-tag">Budget · Save · Debt-free</span></span>
+    </a>
+    <nav class="top" aria-label="Main"><a href="/#guides">Guides</a><a href="/#tools">Free Tools</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
 <main>
-  <p><a class="back" href="/">&larr; Back to Money Moves</a></p>
+  <a class="back" href="/">&larr; Back to Money Moves</a>
+  <div><span class="pill">Budgeting Basics</span></div>
   <h1>Sinking Funds: The 12 Categories You’re Forgetting (Free Planner)</h1>
-  <p class="meta">By Mahfuz Ahmed &middot; Budgeting Basics &middot; Published 2026-12-02</p>
+  <p class="meta">By Mahfuz Ahmed &middot; Published 2026-12-02 &middot; Updated 2026-12-07</p>
   <img class="hero" src="https://uienjtdtsyeppurzwqwt.supabase.co/storage/v1/object/public/money-moves-images/budget-binder.webp" alt="An open budget binder with category tabs and sticky notes">
-  <p><strong>Car repairs and Christmas aren’t emergencies — they’re just bills you forgot to spread out. The 12 sinking funds that end surprise spending.</strong></p>
-  <p>A sinking fund is a small monthly saving pot for a cost you <b>know</b> is coming, just not this month. It’s the difference between “my car needed tyres, it went on the card” and “my car needed tyres, the tyre fund paid”. Most “emergencies” in a young budget are really unplanned certainties.</p><h3>The 12 categories people forget</h3><ul><li><b>1. Car repairs &amp; tyres</b> — not fuel; the fixing.</li><li><b>2. Car insurance &amp; registration</b> — the annual lump that wrecks one month a year.</li><li><b>3. Christmas &amp; birthdays</b> — December is not a surprise.</li><li><b>4. Holidays &amp; travel</b> — even a cheap trip has a deposit date.</li><li><b>5. Medical &amp; dental</b> — check-ups, glasses, the dentist’s favourite sentence.</li><li><b>6. Pet care</b> — vet bills, annual jabs, food price jumps.</li><li><b>7. Home repairs &amp; replacements</b> — the washing machine has a lifespan and it is plotting.</li><li><b>8. Annual subscriptions</b> — the software, storage and membership renewals that ambush one statement.</li><li><b>9. Back-to-school &amp; course costs</b> — fees, books, kit.</li><li><b>10. Clothing</b> — winter coat and work shoes, spread across the year.</li><li><b>11. Phone &amp; tech replacement</b> — screens crack on their own schedule.</li><li><b>12. Moving &amp; deposit costs</b> — if a move is even possible this year, fund it slowly.</li></ul><h3>How much per month?</h3><p>Divide the yearly cost by 12 (or by the months until it lands). Car insurance $720 a year = $60 a month. Christmas $480 = $40 a month from January. Small, boring, and it turns a crisis into a transfer. You don’t need all 12 — start with the three that have bitten you before.</p><h3>Where to keep them</h3><p>One savings account with labelled pots or sub-accounts is cleanest. Spreadsheets and cash envelopes work too — the label matters more than the tool. Never mix sinking funds with your emergency fund: one is for the expected, the other is for the genuinely unknown.</p><h3>Your printable checklist</h3><ul class="checklist"><li><span class="box"></span>Pick your first three categories from the list</li><li><span class="box"></span>Write the yearly cost and divide by the months left</li><li><span class="box"></span>Create a labelled pot for each one</li><li><span class="box"></span>Set payday transfers, even if they’re small</li><li><span class="box"></span>Review every 3 months and add the next category</li></ul>
+  <article class="card">
+    <p class="lede"><strong>Car repairs and Christmas aren’t emergencies — they’re just bills you forgot to spread out. The 12 sinking funds that end surprise spending.</strong></p>
+    <p>A sinking fund is a small monthly saving pot for a cost you <b>know</b> is coming, just not this month. It’s the difference between “my car needed tyres, it went on the card” and “my car needed tyres, the tyre fund paid”. Most “emergencies” in a young budget are really unplanned certainties.</p><h3>The 12 categories people forget</h3><ul><li><b>1. Car repairs &amp; tyres</b> — not fuel; the fixing.</li><li><b>2. Car insurance &amp; registration</b> — the annual lump that wrecks one month a year.</li><li><b>3. Christmas &amp; birthdays</b> — December is not a surprise.</li><li><b>4. Holidays &amp; travel</b> — even a cheap trip has a deposit date.</li><li><b>5. Medical &amp; dental</b> — check-ups, glasses, the dentist’s favourite sentence.</li><li><b>6. Pet care</b> — vet bills, annual jabs, food price jumps.</li><li><b>7. Home repairs &amp; replacements</b> — the washing machine has a lifespan and it is plotting.</li><li><b>8. Annual subscriptions</b> — the software, storage and membership renewals that ambush one statement.</li><li><b>9. Back-to-school &amp; course costs</b> — fees, books, kit.</li><li><b>10. Clothing</b> — winter coat and work shoes, spread across the year.</li><li><b>11. Phone &amp; tech replacement</b> — screens crack on their own schedule.</li><li><b>12. Moving &amp; deposit costs</b> — if a move is even possible this year, fund it slowly.</li></ul><h3>How much per month?</h3><p>Divide the yearly cost by 12 (or by the months until it lands). Car insurance $720 a year = $60 a month. Christmas $480 = $40 a month from January. Small, boring, and it turns a crisis into a transfer. You don’t need all 12 — start with the three that have bitten you before.</p><h3>Where to keep them</h3><p>One savings account with labelled pots or sub-accounts is cleanest. Spreadsheets and cash envelopes work too — the label matters more than the tool. Never mix sinking funds with your emergency fund: one is for the expected, the other is for the genuinely unknown.</p><h3>Your printable checklist</h3><ul class="checklist"><li><span class="box"></span>Pick your first three categories from the list</li><li><span class="box"></span>Write the yearly cost and divide by the months left</li><li><span class="box"></span>Create a labelled pot for each one</li><li><span class="box"></span>Set payday transfers, even if they’re small</li><li><span class="box"></span>Review every 3 months and add the next category</li></ul>
 <h3>How many sinking funds should you actually open?</h3>
 <p>Opening 12 separate bank accounts is exhausting to manage. Instead, use one high-yield savings account that supports "buckets" or "vaults" (or track 4–6 core categories in one simple spreadsheet): Car &amp; Transit Maintenance, Medical/Dental, Gifts &amp; Holidays, Annual Renewals, and Travel. Automate one combined monthly transfer and divide it on paper.</p>
 <h3>Calculating your exact monthly sinking fund transfer</h3>
@@ -73,11 +125,11 @@
 <p>Pick one fixed date each month—such as the 1st or the Sunday after your second paycheck—to open your bank app and check three numbers: total cash in savings, total remaining debt, and how much you spent on your top two discretionary categories. Write those three numbers in a simple note on your phone. Seeing steady month-over-month progress keeps you focused without requiring daily expense tracking or complicated budgeting software.</p>
 <p>Remember that personal finance is personal: adjust these numbers to fit your local rent, commute, and family responsibilities, and revisit your plan whenever your income or fixed bills change.</p>
 
-  <hr style="margin:2em 0;border:0;border-top:1px solid #e2ddd5">
-  <p><a class="back" href="/">&larr; Browse all guides on Money Moves</a></p>
+  </article>
+  <p style="margin-top:24px"><a class="back" href="/">&larr; Browse all guides on Money Moves</a></p>
 </main>
-<footer>
-  Money Moves &middot; Practical budgeting, saving challenges &amp; debt payoff<br>
+<footer class="site">
+  <strong>Money Moves</strong> &middot; Educational personal finance guides, worked examples, and free calculators.<br>
   <a href="/#about">About</a> &middot; <a href="/#privacy">Privacy Policy</a> &middot; <a href="/#contact">Contact (jhonskaul527@gmail.com)</a>
 </footer>
 </body>
