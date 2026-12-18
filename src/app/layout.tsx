@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { getPosts, photoUrl, SITE_URL } from "@/lib/supabase";
@@ -95,6 +96,7 @@ gtag('config', 'G-CLNVV2B9JV');`}
         <Header articles={articles} />
         <main id="top">{children}</main>
         <Footer />
+              <Analytics />
       </body>
     </html>
   );
