@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import fallbackData from "@/data/fallback.json";
 
@@ -121,7 +122,7 @@ export function mapRow(r: PostRow): Article {
   };
 }
 
-export async function getPosts(): Promise<Article[]> {
+export const getPosts = cache(async (): Promise<Article[]> => {
   try {
     const sb = getSupabaseClient();
     const { data, error } = await sb
@@ -137,9 +138,9 @@ export async function getPosts(): Promise<Article[]> {
     // Fall back to bundled data
   }
   return (fallbackData as PostRow[]).map(mapRow);
-}
+});
 
-export async function getPostBySlug(slug: string): Promise<Article | null> {
+export const getPostBySlug = cache(async (slug: string): Promise<Article | null> => {
   try {
     const sb = getSupabaseClient();
     const { data, error } = await sb
@@ -156,4 +157,4 @@ export async function getPostBySlug(slug: string): Promise<Article | null> {
   }
   const found = (fallbackData as PostRow[]).find((r) => r.slug === slug);
   return found ? mapRow(found) : null;
-}
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CATEGORIES, type Article } from "@/lib/supabase";
@@ -121,10 +122,11 @@ export default function GuideExplorer({ articles }: GuideExplorerProps) {
                 style={{ animationDelay: `${60 * idx}ms` }}
               >
                 <span className="ph">
-                  <img
+                  <Image
                     src={a.img}
-                    alt={a.alt}
-                    loading="lazy"
+                    alt={a.alt || a.title}
+                    fill
+                    sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 380px"
                     style={a.pos ? { objectPosition: a.pos } : undefined}
                   />
                 </span>

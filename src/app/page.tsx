@@ -4,12 +4,30 @@ import { buildWebsiteLd } from "@/lib/ld";
 import AdSlot from "@/components/AdSlot";
 import GuideExplorer from "@/components/GuideExplorer";
 import FreeTools from "@/components/FreeTools";
+import { CountUp, HeroSlideshow, type SlideItem } from "@/components/MotionPrimitives";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
   const articles = await getPosts();
   const ld = buildWebsiteLd();
+
+  const slides: SlideItem[] = [
+    {
+      src: "/hero.jpg",
+      alt: "Money Moves budgeting desk with planner and calculator",
+      caption: "First-Paycheck Budget & Ledger",
+    },
+    ...articles
+      .filter((a) => Boolean(a.img))
+      .slice(0, 3)
+      .map((a) => ({
+        src: a.img,
+        alt: a.alt || a.title,
+        caption: a.title,
+        href: `/article/${a.slug}`,
+      })),
+  ];
 
   return (
     <>
@@ -20,18 +38,24 @@ export default async function HomePage() {
 
       <section className="hero">
         <div className="wrap hero-grid">
-          <div>
-            <h1>
+          <div className="hero-copy">
+            <p className="hero-kicker fade-up" style={{ animationDelay: "0.05s" }}>
+              PERSONAL FINANCE LEDGER · REAL NUMBERS
+            </p>
+            <h1 className="fade-up" style={{ animationDelay: "0.12s" }}>
               Small money moves, <span className="hl">big change</span> — built
               for your first-paycheck years.
             </h1>
-            <p className="lede">
-              Budgeting, saving challenges and debt payoff for under-30s: first
-              jobs, first apartments, student debt and gig income. Every guide
-              uses real numbers and comes with a free printable — no jargon, no
-              “skip the coffee” lectures.
+            <p className="lede fade-up" style={{ animationDelay: "0.2s" }}>
+              Budgeting, saving challenges, and debt payoff for under-30s:
+              first jobs, first apartments, student loans, and gig income.
+              Worked math on a real{" "}
+              <strong className="mono">
+                <CountUp target={2400} prefix="$" />
+              </strong>{" "}
+              take-home — never a fantasy salary.
             </p>
-            <ul className="hero-points">
+            <ul className="hero-points fade-up" style={{ animationDelay: "0.28s" }}>
               <li>
                 <span className="tick">
                   <svg viewBox="0 0 12 12" fill="none">
@@ -43,8 +67,7 @@ export default async function HomePage() {
                     />
                   </svg>
                 </span>
-                Worked examples on a real paycheck — $2,400 take-home, not a
-                fantasy salary
+                Worked examples on a real paycheck — $2,400/mo take-home
               </li>
               <li>
                 <span className="tick">
@@ -57,7 +80,7 @@ export default async function HomePage() {
                     />
                   </svg>
                 </span>
-                A free tracker or checklist in every guide
+                A free printable tracker or checklist in every guide
               </li>
               <li>
                 <span className="tick">
@@ -70,27 +93,41 @@ export default async function HomePage() {
                     />
                   </svg>
                 </span>
-                Free tools below: 50/30/20 calculator, 52-week builder, snowball
-                vs avalanche
+                Interactive tools: 50/30/20 split, 52-week builder, snowball vs avalanche
               </li>
             </ul>
-            <div className="hero-cta">
+            <div className="hero-cta fade-up" style={{ animationDelay: "0.35s" }}>
               <a className="btn btn-green" href="#guides">
-                Start with the guides
+                Browse {articles.length} guides ↓
               </a>
               <a className="btn btn-ghost" href="#tools">
-                Try the free tools
+                Open free tools
               </a>
             </div>
+            <dl className="hero-metrics fade-up" style={{ animationDelay: "0.42s" }}>
+              <div>
+                <dt>RULE SPLIT</dt>
+                <dd>
+                  <CountUp target={50} />/<CountUp target={30} />/<CountUp target={20} />
+                </dd>
+              </div>
+              <div>
+                <dt>SAVINGS SPRINT</dt>
+                <dd>
+                  <CountUp target={52} suffix=" wks" />
+                </dd>
+              </div>
+              <div>
+                <dt>GUIDES LIVE</dt>
+                <dd>
+                  <CountUp target={articles.length} suffix="+" />
+                </dd>
+              </div>
+            </dl>
           </div>
 
           <div>
-            <div className="hero-img">
-              <img
-                src="/hero.jpg"
-                alt="Money Moves budgeting desk with planner and calculator"
-              />
-            </div>
+            <HeroSlideshow slides={slides} />
             <p className="hero-note">
               New here? Start with the{" "}
               <Link href="/article/503020-budget">50/30/20 budget</Link>, then
@@ -100,9 +137,56 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          <span>
+            {articles.map((a) => a.title.toUpperCase()).join("  ·  ")}  ·  
+          </span>
+          <span>
+            {articles.map((a) => a.title.toUpperCase()).join("  ·  ")}  ·  
+          </span>
+        </div>
+      </div>
+
       <AdSlot />
       <GuideExplorer articles={articles} />
       <FreeTools />
+
+      <section className="wrap">
+        <div className="band">
+          <div className="band-head">
+            <p className="hero-kicker">MONEY SYSTEM</p>
+            <h2>Three steps on every paycheck</h2>
+          </div>
+          <div className="steps3">
+            <div className="step3">
+              <span className="n">01</span>
+              <b>Map your real take-home</b>
+              <p>
+                Split rent, groceries, and bills on a real $2,400–$3,500
+                paycheck using our 50/30/20 calculator.
+              </p>
+            </div>
+            <div className="step3">
+              <span className="n">02</span>
+              <b>Run one 30-day or 52-week sprint</b>
+              <p>
+                Build an emergency buffer fast with printable trackers that make
+                progress visible every Friday.
+              </p>
+            </div>
+            <div className="step3">
+              <span className="n">03</span>
+              <b>Pick snowball or avalanche</b>
+              <p>
+                Compare exact payoff months and interest saved before sending an
+                extra dollar to debt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <AdSlot />
     </>
   );
