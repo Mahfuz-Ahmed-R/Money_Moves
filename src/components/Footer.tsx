@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialShare from "@/components/SocialShare";
 
 export default function Footer() {
   return (
@@ -73,6 +74,7 @@ export default function Footer() {
           <span>
             © 2026 Money Moves. Educational content only — not financial advice.
           </span>
+          <SocialShare compact label="Share with friends" />
         </div>
       </div>
     </footer>

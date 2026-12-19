@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SocialShare from "@/components/SocialShare";
 
 interface ArticleActionsProps {
   title: string;
@@ -56,6 +57,7 @@ export default function ArticleActions({
         <button type="button" className="mini-btn" onClick={handleCopy}>
           Copy link
         </button>
+        <SocialShare title={title} url={url} description="" onToast={showToast} />
       </div>
 
       {toastMsg && (
