@@ -49,7 +49,7 @@ export default async function HomePage() {
             <p className="lede fade-up" style={{ animationDelay: "0.2s" }}>
               Budgeting, saving challenges, and debt payoff for under-30s:
               first jobs, first apartments, student loans, and gig income.
-              Worked math on a real{" "}
+              Worked math on an example{" "}
               <strong className="mono">
                 <CountUp target={2400} prefix="$" />
               </strong>{" "}
