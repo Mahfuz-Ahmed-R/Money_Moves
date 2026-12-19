@@ -86,6 +86,14 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(window.location.pathname!=='/')return;var h=window.location.hash||'';if(h.indexOf('#article-')!==0)return;var slug=h.slice(9).replace(/\/+$/,'');if(!slug||!/^[A-Za-z0-9._~-]+$/.test(slug))return;window.location.replace('/article/'+slug+window.location.search);}catch(e){}})();",
+          }}
+        />
+      </head>
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-CLNVV2B9JV"
