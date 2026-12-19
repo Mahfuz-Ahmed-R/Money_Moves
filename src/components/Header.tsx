@@ -18,15 +18,18 @@ export default function Header({ articles }: HeaderProps) {
 
   useEffect(() => {
     function handleLegacyHash() {
+      if (window.location.pathname !== "/") return;
       const h = window.location.hash || "";
       if (!h) return;
-      if (h === "#about") router.replace("/about");
-      else if (h === "#privacy") router.replace("/privacy");
-      else if (h === "#contact") router.replace("/contact");
-      else if (h === "#admin") router.replace("/admin");
+      const search = window.location.search;
+      if (h === "#about") router.replace(`/about${search}`);
+      else if (h === "#privacy") router.replace(`/privacy${search}`);
+      else if (h === "#contact") router.replace(`/contact${search}`);
+      else if (h === "#admin") router.replace(`/admin${search}`);
       else if (h.startsWith("#article-")) {
         const slug = h.slice(9).replace(/\/+$/, "");
-        if (slug) router.replace(`/article/${slug}`);
+        if (slug && /^[A-Za-z0-9._~-]+$/.test(slug))
+          router.replace(`/article/${slug}${search}`);
       }
     }
 
