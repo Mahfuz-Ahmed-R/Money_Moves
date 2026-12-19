@@ -1,6 +1,6 @@
 # Money Moves
 
-Simple budgeting, saving challenges and debt payoff guides for under-30s. Real numbers, free printables, no jargon.
+Simple budgeting, saving challenges and debt payoff guides for under-30s. Worked numbers, free printables, no jargon.
 
 **Live site:** https://moneymoves-five.vercel.app
 

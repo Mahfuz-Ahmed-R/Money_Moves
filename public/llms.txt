@@ -1,20 +1,20 @@
 # Money Moves
 
-> Simple budgeting, saving challenges and debt payoff guides for under-30s. Real numbers, free printables, no jargon.
+> Simple budgeting, saving challenges and debt payoff guides for under-30s. Worked numbers, free printables, no jargon.
 
 ## Articles
 
 - [How to Save $1,000 Fast: A 30-Day Plan on a $2,500 Paycheck](https://moneymoves-five.vercel.app/article/save-1000-fast/)
 - [The 50/30/20 Budget Explained (With a Free Printable Template)](https://moneymoves-five.vercel.app/article/503020-budget/)
-- [52-Week Money Challenge: The Free Tracker That Actually Gets You to $1,378](https://moneymoves-five.vercel.app/article/52-week-challenge/)
+- [52-Week Money Challenge: The Dated Tracker to $1,378](https://moneymoves-five.vercel.app/article/52-week-challenge/)
 - [Debt Snowball vs Avalanche: Which Pays Off Debt Faster? (Worked Example)](https://moneymoves-five.vercel.app/article/snowball-vs-avalanche/)
 - [No-Spend Month Rules: What Counts, What Doesn’t, and a Free Checklist](https://moneymoves-five.vercel.app/article/no-spend-month/)
 - [Biweekly Budget Template: How to Budget When You’re Paid Every 2 Weeks](https://moneymoves-five.vercel.app/article/biweekly-budget/)
 - [Sinking Funds: The 12 Categories You’re Forgetting (Free Planner)](https://moneymoves-five.vercel.app/article/sinking-funds/)
-- [How to Budget for Your First Apartment: The Real Costs Nobody Tells You](https://moneymoves-five.vercel.app/article/first-apartment-budget/)
-- [7 Side Hustles From Home for Beginners in 2026 (Realistic Pay, No Startup Cost)](https://moneymoves-five.vercel.app/article/side-hustles-2026/)
+- [How to Budget for Your First Apartment: The Upfront Costs to Plan For](https://moneymoves-five.vercel.app/article/first-apartment-budget/)
+- [7 Side Hustles From Home for Beginners in 2026 (Pay Ranges to Check, No Startup Cost)](https://moneymoves-five.vercel.app/article/side-hustles-2026/)
 - [Save $10,000 in a Year: The Month-by-Month Plan (Free Printable)](https://moneymoves-five.vercel.app/article/save-10000-year/)
-- [Loud Budgeting: How Saying Your Money Goals Out Loud Saves $629 a Month](https://moneymoves-five.vercel.app/article/loud-budgeting/)
+- [Loud Budgeting: Saying Your Money Goals Out Loud (Survey-Reported $629 a Month)](https://moneymoves-five.vercel.app/article/loud-budgeting/)
 
 ## More
 

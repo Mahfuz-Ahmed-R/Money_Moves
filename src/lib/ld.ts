@@ -7,7 +7,7 @@ export function buildWebsiteLd() {
     name: "Money Moves",
     url: `${SITE_URL}/`,
     description:
-      "Simple budgeting, saving challenges and debt payoff guides for under-30s. Real numbers, free printables, no jargon.",
+      "Simple budgeting, saving challenges and debt payoff guides for under-30s. Worked numbers, free printables, no jargon.",
     publisher: {
       "@type": "Organization",
       name: "Money Moves",

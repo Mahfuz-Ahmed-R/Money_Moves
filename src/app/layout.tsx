@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   title:
     "Money Moves — Budgeting, Saving Challenges & Debt Payoff for Under-30s",
   description:
-    "Money Moves — simple budgeting, saving challenges and debt payoff guides for under-30s. Real numbers, free printables, no jargon.",
+    "Money Moves — simple budgeting, saving challenges and debt payoff guides for under-30s. Worked numbers, free printables, no jargon.",
   alternates: {
     canonical: `${SITE_URL}/`,
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title:
       "Money Moves — Budgeting, Saving Challenges & Debt Payoff for Under-30s",
     description:
-      "Money Moves — simple budgeting, saving challenges and debt payoff guides for under-30s. Real numbers, free printables, no jargon.",
+      "Money Moves — simple budgeting, saving challenges and debt payoff guides for under-30s. Worked numbers, free printables, no jargon.",
     type: "website",
     url: `${SITE_URL}/`,
     siteName: "Money Moves",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title:
       "Money Moves — Budgeting, Saving Challenges & Debt Payoff for Under-30s",
     description:
-      "Money Moves — simple budgeting, saving challenges and debt payoff guides for under-30s. Real numbers, free printables, no jargon.",
+      "Money Moves — simple budgeting, saving challenges and debt payoff guides for under-30s. Worked numbers, free printables, no jargon.",
     images: [HERO_OG_IMAGE],
   },
   icons: {

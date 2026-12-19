@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/supabase";
 export const metadata: Metadata = {
   title: "About Money Moves",
   description:
-    "Personal finance written for under-30s: first job, first apartment, student debt and gig income. Real numbers, free printables, no jargon.",
+    "Personal finance written for under-30s: first job, first apartment, student debt and gig income. Worked numbers, free printables, no jargon.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -44,11 +44,11 @@ export default function AboutPage() {
                 and trackers.
               </li>
               <li>
-                <b>First apartment money</b> — the real upfront costs, not
+                <b>First apartment money</b> — the upfront costs, not
                 just the rent.
               </li>
               <li>
-                <b>Side hustles</b> — realistic pay and hours, no startup-cost
+                <b>Side hustles</b> — pay ranges and hours to verify, no startup-cost
                 fantasies.
               </li>
             </ul>
@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div>
             <h3>How this site works</h3>
             <p>
-              Every guide carries a worked example with real numbers and a free
+              Every guide carries a worked example with clear assumptions and a free
               printable, because a tracker beats an essay. Posts are planned
               around what people actually search on Pinterest — “how to save
               money fast”, “52 week money challenge”, “sinking funds categories”
@@ -79,18 +79,14 @@ export default function AboutPage() {
           <div>
             <h3>About the author</h3>
             <p>
-              Money Moves is written by <b>Mahfuz Ahmed</b>, who writes about
-              budgeting and saving for under-30s from personal experience —
-              first job, first apartment, first time a budget had to actually
-              work. He is not a financial adviser, and nothing on this site is
+              Money Moves is written by <b>Mahfuz Ahmed</b>, who writes research-based budgeting and saving guides for under-30s. He is not a financial adviser, and nothing on this site is
               personal financial advice.
             </p>
           </div>
           <div>
             <h3>Editorial policy</h3>
             <p>
-              Every number on this site is checked against its primary source
-              before it is published, and the source is named on the page.
+              Worked examples show their assumptions. Where a figure comes from a survey or study, the source is named; readers should check current prices, rates and rules before acting.
               Content here is educational, not personal financial advice. If a
               link ever earns the site a commission, that is disclosed next to
               the link.

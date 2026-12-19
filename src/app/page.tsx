@@ -40,7 +40,7 @@ export default async function HomePage() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="hero-kicker fade-up" style={{ animationDelay: "0.05s" }}>
-              PERSONAL FINANCE LEDGER · REAL NUMBERS
+              PERSONAL FINANCE LEDGER · WORKED EXAMPLES
             </p>
             <h1 className="fade-up" style={{ animationDelay: "0.12s" }}>
               Small money moves, <span className="hl">big change</span> — built
@@ -67,7 +67,7 @@ export default async function HomePage() {
                     />
                   </svg>
                 </span>
-                Worked examples on a real paycheck — $2,400/mo take-home
+                Worked examples on an example paycheck — $2,400/mo take-home
               </li>
               <li>
                 <span className="tick">
@@ -163,7 +163,7 @@ export default async function HomePage() {
               <span className="n">01</span>
               <b>Map your real take-home</b>
               <p>
-                Split rent, groceries, and bills on a real $2,400–$3,500
+                Split rent, groceries, and bills on an example $2,400–$3,500
                 paycheck using our 50/30/20 calculator.
               </p>
             </div>
