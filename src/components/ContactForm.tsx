@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -9,9 +10,11 @@ export default function ContactForm() {
   const [errName, setErrName] = useState("");
   const [errEmail, setErrEmail] = useState("");
   const [errMsg, setErrMsg] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitErr, setSubmitErr] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const n = name.trim();
     const em = email.trim();
@@ -41,11 +44,30 @@ export default function ContactForm() {
 
     if (!ok) return;
 
-    const body = encodeURIComponent(`${m}\n\n— ${n} (${em})`);
-    window.location.href = `mailto:jhonskaul527@gmail.com?subject=${encodeURIComponent(
-      `Money Moves message from ${n}`
-    )}&body=${body}`;
-    setSent(true);
+    setSending(true);
+    setSubmitErr("");
+    try {
+      const sb = getSupabaseClient();
+      const { error } = await sb.from("contact_messages").insert({
+        site: "money-moves",
+        name: n.slice(0, 100),
+        email: em.slice(0, 200),
+        message: m.slice(0, 4000),
+        status: "new",
+      });
+      if (error) {
+        setSubmitErr("Could not send your message right now. Please try again.");
+        return;
+      }
+      setName("");
+      setEmail("");
+      setMsg("");
+      setSent(true);
+    } catch {
+      setSubmitErr("Network error while sending. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -87,16 +109,16 @@ export default function ContactForm() {
         </label>
 
         <div>
-          <button className="btn btn-green" type="submit">
-            Open in my email app
+          <button className="btn btn-green" type="submit" disabled={sending}>
+            {sending ? "Sending…" : "Send message"}
           </button>
         </div>
+        {submitErr && <span className="err">{submitErr}</span>}
       </form>
 
       {sent && (
         <div className="contact-ok" role="status">
-          <b>Message ready.</b> Your email app should have opened with your
-          message filled in — press send there and we will get back to you.
+          <b>Message received.</b> Thanks for reaching out — we&apos;ll get back to you soon.
         </div>
       )}
     </>

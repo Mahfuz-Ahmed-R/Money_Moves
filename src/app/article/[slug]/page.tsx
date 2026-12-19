@@ -5,6 +5,11 @@ import { getPostBySlug, getPosts, SITE_URL } from "@/lib/supabase";
 import { buildArticleLd } from "@/lib/ld";
 import ArticleActions from "@/components/ArticleActions";
 import AdSlot from "@/components/AdSlot";
+import CommentsAndRatings from "@/components/CommentsAndRatings";
+import ReadingTools from "@/components/ReadingTools";
+import AuthorBox from "@/components/AuthorBox";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import QuickSavingsCalc from "@/components/QuickSavingsCalc";
 
 export const revalidate = 60;
 
@@ -99,9 +104,19 @@ export default async function ArticlePage({
       />
 
       <article className="wrap" style={{ paddingTop: 10, paddingBottom: 20 }}>
-        <Link className="backlink" href="/#guides">
-          ← All guides
-        </Link>
+        <Breadcrumbs
+          siteUrl={SITE_URL}
+          homeLabel="Guides"
+          category={article.cat}
+          title={article.title}
+          currentUrl={canonical}
+        />
+        <ReadingTools
+          site="money-moves"
+          slug={article.slug}
+          title={article.title}
+          containerSelector=".art-body"
+        />
 
         <div className="art-head">
           <h1>{article.title}</h1>
@@ -141,6 +156,8 @@ export default async function ArticlePage({
           dangerouslySetInnerHTML={{ __html: article.body }}
         />
 
+        <QuickSavingsCalc />
+
         <div className="art-foot">
           <div className="disclaimer">
             <b>Reminder:</b> educational content only — not financial advice.
@@ -158,6 +175,15 @@ export default async function ArticlePage({
             </div>
           )}
         </div>
+
+        <AuthorBox
+          siteName="Money Moves"
+          nicheLine="Clear budgeting systems, saving challenges, and debt payoff guides with real numbers and zero jargon."
+        />
+
+        <AdSlot />
+
+        <CommentsAndRatings site="money-moves" slug={article.slug} itemLabel="article" />
 
         <AdSlot />
 

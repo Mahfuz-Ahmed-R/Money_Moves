@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function ScrollHelpers() {
   const [progress, setProgress] = useState(0);
@@ -27,6 +28,7 @@ export default function ScrollHelpers() {
   return (
     <>
       <div id="scroll-progress" style={{ width: `${progress}%` }} />
+      <ThemeToggle />
       <button
         type="button"
         id="toTop"

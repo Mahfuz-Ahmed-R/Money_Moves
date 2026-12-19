@@ -1,5 +1,7 @@
 "use client";
 
+import { resolveLegacyHash } from "@/lib/legacy-hash";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -18,16 +20,12 @@ export default function Header({ articles }: HeaderProps) {
 
   useEffect(() => {
     function handleLegacyHash() {
-      const h = window.location.hash || "";
-      if (!h) return;
-      if (h === "#about") router.replace("/about");
-      else if (h === "#privacy") router.replace("/privacy");
-      else if (h === "#contact") router.replace("/contact");
-      else if (h === "#admin") router.replace("/admin");
-      else if (h.startsWith("#article-")) {
-        const slug = h.slice(9).replace(/\/+$/, "");
-        if (slug) router.replace(`/article/${slug}`);
-      }
+      const target = resolveLegacyHash(
+        window.location.hash,
+        window.location.search,
+        window.location.pathname
+      );
+      if (target) router.replace(target);
     }
 
     handleLegacyHash();

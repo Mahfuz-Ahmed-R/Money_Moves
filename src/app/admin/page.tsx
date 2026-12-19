@@ -1,5 +1,7 @@
 "use client";
 
+import ModerationPanel from "@/components/ModerationPanel";
+
 import { useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
@@ -503,6 +505,7 @@ export default function AdminPage() {
               </div>
             </div>
           )}
+          <ModerationPanel site="money-moves" />
         </div>
       </div>
 

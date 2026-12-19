@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import { getPosts, photoUrl, SITE_URL } from "@/lib/supabase";
+import { LEGACY_HASH_BOOTSTRAP_SCRIPT } from "@/lib/legacy-hash";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollHelpers from "@/components/ScrollHelpers";
@@ -86,6 +87,12 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script
+          id="legacy-hash-bootstrap"
+          dangerouslySetInnerHTML={{ __html: LEGACY_HASH_BOOTSTRAP_SCRIPT }}
+        />
+      </head>
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-CLNVV2B9JV"
