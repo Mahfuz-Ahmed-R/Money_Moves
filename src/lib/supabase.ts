@@ -132,7 +132,14 @@ export const getPosts = cache(async (): Promise<Article[]> => {
       .order("created_at", { ascending: false });
 
     if (!error && data && data.length > 0) {
-      return (data as PostRow[]).map(mapRow);
+      const dbPosts = (data as PostRow[]).map(mapRow);
+      const dbSlugs = new Set(dbPosts.map((p) => p.slug));
+      const extra = (fallbackData as PostRow[])
+        .filter((r) => !dbSlugs.has(r.slug))
+        .map(mapRow);
+      return [...dbPosts, ...extra].sort(
+        (a, b) => a.featured_order - b.featured_order
+      );
     }
   } catch {
     // Fall back to bundled data
